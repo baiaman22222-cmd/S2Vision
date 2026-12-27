@@ -119,7 +119,10 @@ class MainActivity : Activity() {
 
         val mpm = getSystemService(MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
         @Suppress("DEPRECATION")
-        startActivityForResult(mpm.createScreenCaptureIntent(), REQ_PROJ)
+        val intent = mpm.createScreenCaptureIntent().apply {
+    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+}
+startActivityForResult(intent, REQ_PROJ)
     }
 
     @Deprecated("Deprecated in Java")
